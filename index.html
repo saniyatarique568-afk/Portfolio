@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saniya | Data Portfolio</title>
+  <style>
+    :root {
+      --linen: #EDE6DE;
+      --olive: #CDBA7B;
+      --blush: #E6C5CA;
+      --rosa: #B45A69;
+      --vinho: #6C1C37;
+      --bg: var(--blush);
+      --panel: #F7F3EE;
+      --panel-alt: var(--blush);
+      --text: #7A6A3E;
+      --text-deep: var(--vinho);
+      --heading: var(--vinho);
+      --btn-bg: #4A1026;
+      --btn-text: var(--linen);
+      --chrome: var(--vinho);
+      --line: rgba(108, 28, 55, 0.18);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    @keyframes slideUpOnLoad {
+      from { opacity:0; transform:translateY(36px); }
+      to { opacity:1; transform:none; }
+    }
+    header, .hero, #about, #skills, #projects, #blogs, #contact, footer {
+      animation:slideUpOnLoad .9s cubic-bezier(.2,.7,.25,1) both;
+    }
+    .hero { animation-delay:.05s; }
+    #about { animation-delay:.1s; }
+    #skills { animation-delay:.16s; }
+    #projects { animation-delay:.22s; }
+    #blogs { animation-delay:.28s; }
+    #contact { animation-delay:.34s; }
+    footer { animation-delay:.48s; }
+    @keyframes buttonPopIn {
+      from { opacity:0; transform:translateY(14px) scale(.94); }
+      to { opacity:1; transform:none; }
+    }
+    .hero .buttons .btn { animation:buttonPopIn .55s .5s cubic-bezier(.2,.7,.25,1) both; transform-origin:center; }
+    @media (prefers-reduced-motion:reduce) {
+      header, .hero, #about, #skills, #projects, #blogs, #contact, footer, .photo-accent { animation:none; }
+      .btn, .project, .blog-card, .tag { transition:none; }
+      .btn:hover, .project:hover, .blog-card:hover, .tag:hover { transform:none; }
+    }
+    body { background:var(--bg); color:var(--text); font-family:Inter,Segoe UI,Arial,sans-serif; line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:min(1100px, 90%); margin:auto; }
+    @keyframes accentFloat {
+      0%, 100% { transform:translateY(0) rotate(0deg); }
+      50% { transform:translateY(-9px) rotate(3deg); }
+    }
+    .photo-accent { animation:accentFloat 4.5s ease-in-out infinite; }
+    .project:hover, .blog-card:hover { box-shadow:0 16px 34px rgba(108, 28, 55, 0.12); }
+    .tag { transition:transform .18s ease, background-color .18s ease, border-color .18s ease; }
+    .tag:hover { transform:translateY(-2px); background:var(--blush); border-color:var(--rosa); }
+    .btn:active { transform:translateY(-1px) scale(.98); box-shadow:0 3px 8px rgba(108, 28, 55, 0.16); }
+    a:focus-visible { outline:3px solid var(--rosa); outline-offset:3px; }
+
+    /* Header - Vinho Sereno */
+    header { position:sticky; top:0; z-index:10; background:var(--chrome); border-bottom:1px solid rgba(237, 230, 222, 0.24); box-shadow:0 4px 18px rgba(108, 28, 55, 0.12); }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:17px 0; gap:20px; }
+    .logo { font-weight:800; letter-spacing:.5px; font-size:1.15rem; color:var(--bg); }
+    .logo span { color:var(--btn-bg); }
+    .nav-links { display:flex; gap:24px; list-style:none; color:var(--bg); font-size:.92rem; opacity:0.9; }
+    .nav-links a:hover { color:var(--btn-bg); opacity:1; }
+
+    /* Hero */
+    .hero { min-height:82vh; display:grid; grid-template-columns:1.3fr .7fr; align-items:center; gap:45px; padding:70px 0; }
+    .eyebrow { color:var(--heading); text-transform:uppercase; letter-spacing:2px; font-size:.82rem; font-weight:700; opacity:0.85; }
+    h1, h2, h3 { color:var(--heading); }
+    h1 { font-size:clamp(2.7rem,6vw,5rem); line-height:1.12; margin:16px 0; letter-spacing:-2px; }
+    h1 span { color:var(--text-deep); }
+    .hero p { color:var(--text); max-width:650px; font-size:1.08rem; }
+
+    /* Buttons - Rosy Brown with Beige text */
+    .buttons { display:flex; gap:14px; margin-top:28px; flex-wrap:wrap; }
+    .btn { display:inline-block; padding:11px 20px; border-radius:9px; font-weight:700; background:var(--btn-bg); color:var(--btn-text); border:1px solid var(--btn-bg); transition:.2s; }
+    .btn.secondary { background:transparent; color:var(--btn-bg); border:1.5px solid var(--btn-bg); }
+    .github-cta { display:block; width:fit-content; margin:32px auto 0; padding:16px 30px; font-size:1.05rem; }
+    .btn:hover { transform:translateY(-4px) scale(1.03); filter:brightness(0.95); box-shadow:0 9px 20px rgba(108, 28, 55, 0.2); }
+
+    /* Hero Card */
+    .hero-card { background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:0 18px 55px rgba(108, 28, 55, 0.07); overflow:hidden; }
+    .profile-photo-wrap { width:100%; max-width:320px; margin:0 auto 24px; position:relative; }
+    .profile-photo { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center; border-radius:20px; border:5px solid var(--bg); box-shadow:0 12px 32px rgba(108, 28, 55, 0.12); background:var(--panel-alt); }
+    .photo-accent { position:absolute; width:72px; height:72px; border-radius:18px; background:linear-gradient(135deg, var(--chrome), var(--btn-bg)); bottom:-12px; right:-12px; z-index:-1; }
+    .hero-card h3 { font-size:1.25rem; margin-bottom:7px; }
+    .hero-card p { font-size:.95rem; color:var(--text); }
+    .quick-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+    .stat { background:var(--olive); padding:15px; border-radius:12px; border:1px solid var(--line); }
+    .stat strong { display:block; color:var(--heading); font-size:1.2rem; }
+    .stat span { color:var(--text); font-size:.9rem; }
+
+    /* Sections & Panels */
+    section { padding:78px 0; }
+    .section-title { font-size:2rem; margin-bottom:10px; }
+    .section-sub { color:var(--text-deep); margin-bottom:30px; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; }
+    .panel { background:var(--panel); border:1px solid var(--line); padding:25px; border-radius:16px; }
+    .panel p { color:var(--text); }
+
+    /* Skills */
+    .skill-groups { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .skill-group h3 { margin-bottom:15px; }
+    .tags { display:flex; flex-wrap:wrap; gap:9px; }
+    .tag { background:var(--linen); color:var(--heading); border:1px solid var(--line); padding:7px 11px; border-radius:8px; font-size:.88rem; font-weight:500; }
+
+    /* Projects */
+    .projects,.visualization-projects { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .project { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:25px; transition:.2s; }
+    .project:hover { transform:translateY(-4px); border-color:var(--heading); }
+    .sql-project { grid-column:1 / -1; }
+    .project .number { color:var(--vinho); font-weight:800; font-size:.85rem; }
+    .project h3 { margin:10px 0; }
+    .project p { color:var(--text); margin-bottom:16px; flex-grow:1; }
+    .project-link { display:inline-block; margin-top:16px; color:var(--heading); font-weight:700; font-size:.92rem; }
+    .project-link:hover { color:var(--btn-bg); text-decoration:underline; }
+
+    /* Blogs */
+    .blogs { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .blog-card { display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:0 8px 24px rgba(108, 28, 55, 0.05); transition:.2s; }
+    .blog-card:hover { transform:translateY(-4px); border-color:var(--rosa); }
+    .blog-card .blog-label { color:var(--vinho); font-weight:800; font-size:.78rem; letter-spacing:1px; text-transform:uppercase; }
+    .blog-card h3 { margin:9px 0; }
+    .blog-card p { color:var(--text); margin-bottom:14px; flex-grow:1; }
+    .blog-link { color:var(--heading); font-weight:700; }
+    .blog-link:hover { color:var(--btn-bg); text-decoration:underline; }
+
+    /* Contact */
+    .contact-card { text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:40px 25px; }
+    .contact-card p { color:var(--text); max-width:620px; margin:12px auto 25px; }
+
+    /* Footer - Vinho Sereno */
+    footer { background:var(--chrome); color:var(--bg); padding:25px 0; text-align:center; font-size:.9rem; }
+
+    @media (max-width:800px) { .hero { grid-template-columns:1fr; min-height:auto; } .hero-card { max-width:500px; } .skill-groups { grid-template-columns:1fr 1fr; } }
+    @media (max-width:600px) { .nav-links { gap:12px; font-size:.78rem; } .nav-links li:nth-child(2),.nav-links li:nth-child(4) { display:none; } .hero { padding:55px 0; } h1 { letter-spacing:-1px; } .about-grid,.projects,.visualization-projects,.skill-groups,.blogs { grid-template-columns:1fr; } section { padding:55px 0; } }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="logo" href="#home">Saniya<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#blogs">Blogs</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Aspiring Data Analyst · Data Scientist</div>
+        <h1>Turning data into<br><span>meaningful insights.</span></h1>
+        <p>Hi, I'm Saniya — a data analyst and machine learning enthusiast who turns raw datasets into clear stories and practical solutions. From exploratory analysis to predictive modeling, I love uncovering patterns that drive smart decisions. Through hands-on projects using Python, SQL, and visualization tools, I've learned that the best model isn't just technically accurate—it should also be easy for anyone to understand and act upon.</p>
+        <div class="buttons">
+          <a class="btn" href="#projects">Explore my projects</a>
+          <a class="btn" href="#contact">Let's connect</a>
+          <a class="btn" href="Saniya_Tarique.Resume.pdf" target="_blank" rel="noopener">View Resume</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="profile-photo-wrap">
+          <img class="profile-photo" src="profile.jpg" alt="Portrait of Saniya">
+          <span class="photo-accent" aria-hidden="true"></span>
+        </div>
+        <h3>Curious by nature. Data-driven by choice.</h3>
+        <p>Currently strengthening my skills in analytics, machine learning, and data storytelling while looking for entry-level opportunities.</p>
+        <div class="quick-stats">
+          <div class="stat"><strong>5+</strong><span>Core tools</span></div>
+          <div class="stat"><strong>Always</strong><span>Learning & building</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <p class="section-sub">A little about my journey and what I enjoy doing.</p>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>My journey</h3>
+            <p>I'm developing my foundation in data analytics and data science through hands-on practice, assignments, and projects. My favorite part of the process is taking raw, messy datasets, cleaning and exploring them, and translating the findings into clear, easy-to-follow insights.</p>
+          </div>
+          <div class="panel">
+            <h3>What I'm looking for</h3>
+            <p>Entry-level, trainee, internship, or junior opportunities in Data Analytics, Data Science, Machine Learning, or related roles where I can contribute, learn, and grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills &amp; tools</h2>
+        <p class="section-sub">Tools I use and continue to develop.</p>
+        <div class="skill-groups">
+          <div class="panel skill-group">
+            <h3>Programming &amp; data</h3>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SQL</span></div>
+          </div>
+          <div class="panel skill-group">
+            <h3>Visualization</h3>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+          </div>
+          <div class="panel skill-group">
+            <h3>Machine learning</h3>
+            <div class="tags">
+              <span class="tag">Regression</span>
+              <span class="tag">Classification</span>
+              <span class="tag">Clustering</span>
+              <span class="tag">Model evaluation</span>
+              <span class="tag">Cross-validation</span>
+              <span class="tag">Hyperparameter tuning</span>
+              <span class="tag">Ensemble learning</span>
+              <span class="tag">Unsupervised learning</span>
+              <span class="tag">Time series</span>
+              <span class="tag">Recommendation systems</span>
+              <span class="tag">Deep learning</span>
+              <span class="tag">Scikit-learn</span>
+            </div>
+          </div>
+          <div class="panel skill-group">
+            <h3>Database &amp; workflow</h3>
+            <div class="tags"><span class="tag">Data cleaning</span><span class="tag">Feature engineering</span><span class="tag">Jupyter</span></div>
+          </div>
+          <div class="panel skill-group">
+            <h3>Analytics</h3>
+            <div class="tags"><span class="tag">Statistics</span><span class="tag">KPI reporting</span><span class="tag">Data storytelling</span><span class="tag">Hypothesis testing</span></div>
+          </div>
+          <div class="panel skill-group">
+            <h3>AI productivity</h3>
+            <div class="tags"><span class="tag">ChatGPT</span><span class="tag">Prompt engineering</span><span class="tag">AI-assisted workflows</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects">
+          <article class="project">
+            <span class="number">PROJECT 01</span>
+            <h3>Sales &amp; Discounts Analysis</h3>
+            <p>Performed exploratory data analysis on sales and discount data, visualized the findings, and detected and treated outliers.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">Visualization</span><span class="tag">Outlier treatment</span></div>
+          </article>
+          <article class="project">
+            <span class="number">PROJECT 02</span>
+            <h3>Heart Disease Prediction: Decision Tree</h3>
+            <p>Performed EDA, data cleaning, preprocessing, and outlier treatment; used heatmaps and visualizations to explore the heart disease data before applying a Decision Tree.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Decision Tree</span><span class="tag">EDA</span><span class="tag">Data cleaning</span><span class="tag">Preprocessing</span><span class="tag">Outlier treatment</span><span class="tag">Heatmap</span><span class="tag">Visualization</span></div>
+          </article>
+          <article class="project">
+            <span class="number">PROJECT 03</span>
+            <h3>Random Forest Classifier</h3>
+            <p>Preprocessed the data, detected outliers, and applied feature scaling and visualization. Fit and evaluated a Random Forest model, exploring bagging and boosting methods.</p>
+            <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Random Forest</span><span class="tag">Classification</span><span class="tag">Feature scaling</span><span class="tag">Outlier detection</span><span class="tag">Data preprocessing</span><span class="tag">Visualization</span><span class="tag">Model fitting</span><span class="tag">Bagging</span><span class="tag">Boosting</span><span class="tag">Model evaluation</span></div>
+          </article>
+          <article class="project">
+            <span class="number">PROJECT 04</span>
+            <h3>Exploratory Data Analysis: Cardiotocography</h3>
+            <p>Imported and inspected cardiotocographic data; checked data types, missing values, duplicates, and inconsistencies; treated missing values and outliers; and prepared the final dataset. Summarized numerical and categorical variables using mean, median, mode, standard deviation, variance, minimum, maximum, and quartiles. Visualized the results and documented insights and conclusions.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">EDA</span><span class="tag">Data types</span><span class="tag">Missing values</span><span class="tag">Duplicates &amp; consistency</span><span class="tag">Outlier treatment</span><span class="tag">Statistical summary</span><span class="tag">Categorical analysis</span><span class="tag">Visualization</span><span class="tag">Insights &amp; conclusions</span></div>
+          </article>
+          <article class="project sql-project">
+            <span class="number">PROJECT 05 · SQL</span>
+            <h3>SQL Data Cleaning &amp; Transformation</h3>
+            <p>Performed data cleaning and transformation in SQL, with a focus on query execution and optimization.</p>
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Data cleaning</span>
+              <span class="tag">Data transformation</span>
+              <span class="tag">Query optimization</span>
+              <span class="tag">Query execution</span>
+            </div>
+          </article>
+        </div>
+        <h3 class="section-title" style="font-size:1.55rem; margin-top:48px">Visualization Projects</h3>
+        <div class="visualization-projects">
+          <article class="project">
+            <span class="number">POWER BI</span>
+            <h3>Uber Ride Dashboard</h3>
+            <p>An Uber-focused Power BI visualization project. The repository includes the dashboard file.</p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">Data visualization</span></div>
+            <a class="project-link" href="https://github.com/saniyatarique568-afk/Uber_Project" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+          <article class="project">
+            <span class="number">POWER BI</span>
+            <h3>Store Sales Dashboard</h3>
+            <p>A store sales visualization project built in Power BI. Open the repository to explore the dashboard file.</p>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">Sales analytics</span></div>
+            <a class="project-link" href="https://github.com/saniyatarique568-afk/store-sales-dashboard" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </article>
+        </div>
+        <a class="btn github-cta" href="https://github.com/repos" target="_blank" rel="noopener">View all projects on GitHub ↗</a>
+      </div>
+    </section>
+
+    <section id="blogs">
+      <div class="container">
+        <h2 class="section-title">Blog &amp; notes</h2>
+        <p class="section-sub">My writing on data, analysis, and visualization.</p>
+        <div class="blogs">
+          <article class="blog-card">
+            <span class="blog-label">First blog post</span>
+            <h3>Making sense of data with Pandas</h3>
+            <p>Notes on cleaning datasets, exploring columns, handling missing values, and turning messy data into something useful.</p>
+            <a class="blog-link" href="https://www.blogger.com/blog/post/edit/2220039742334732282/281211158878143666" target="_blank" rel="noopener">Open my first blog ↗</a>
+          </article>
+        </div>
+        <div class="buttons" style="justify-content:center">
+          <a class="btn" href="https://www.blogger.com/blog/posts/2220039742334732282" target="_blank" rel="noopener">Open Blogger</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <h2 class="section-title">Let's connect</h2>
+          <p>I'm open to entry-level opportunities, internships, collaborations, and conversations about data and analytics. </p>
+          <div class="buttons" style="justify-content:center">
+            <a class="btn" href="mailto:saniyatariquee@gmail.com">Email</a>
+            <a class="btn" href="https://www.linkedin.com/in/saniya-tarique-2b8a47266" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Saniya · Built with HTML & CSS</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
